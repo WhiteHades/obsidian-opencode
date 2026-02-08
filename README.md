@@ -20,6 +20,8 @@ embed opencode inside obsidian with a dockable tui panel and quick cli commands.
 - open the panel with the command palette: `opencode: open panel`
 - run a prompt from selection: `opencode: run selection`
 - continue a session: `opencode: continue last session`
+- send active file ref to the panel: `opencode: send active file`
+- send selection to the panel: `opencode: send selection`
 
 ## settings
 
