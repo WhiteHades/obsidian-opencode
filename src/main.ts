@@ -17,6 +17,10 @@ export default class OpenCodePlugin extends Plugin {
 		register_commands(this);
 	}
 
+	onunload() {
+		this.app.workspace.getLeavesOfType(opencode_view_type).forEach((leaf) => leaf.detach());
+	}
+
 	async loadSettings() {
 		this.settings = Object.assign(
 			{},
