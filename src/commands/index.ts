@@ -100,7 +100,11 @@ async function run_and_insert(
 	try {
 		const output = await run_prompt(plugin.app, plugin.settings, prompt);
 		insert_output(active_view, output, plugin.settings.insertMode);
-	} catch {
+	} catch (error) {
+		if (is_enotent(error)) {
+			new Notice(t("notice.opencode_missing"));
+			return;
+		}
 		new Notice(t("notice.run_failed"));
 	}
 }
@@ -127,4 +131,11 @@ function send_active_file(plugin: OpenCodePlugin): void {
 	if (!plugin.send_to_panel(payload)) {
 		new Notice(t("notice.no_panel"));
 	}
+}
+
+function is_enotent(error: unknown): boolean {
+	if (!error || typeof error !== "object") {
+		return false;
+	}
+	return "code" in error && (error as { code?: string }).code === "ENOENT";
 }
