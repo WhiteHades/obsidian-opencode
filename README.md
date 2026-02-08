@@ -7,6 +7,7 @@ embed opencode inside obsidian with a dockable tui panel and quick cli commands.
 - opencode installed and available on your path
 - python 3 for the embedded tui helper
 - obsidian desktop (this plugin is desktop only)
+- embedded tui requires linux or macos
 
 ## development
 
