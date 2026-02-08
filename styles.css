@@ -5,6 +5,11 @@
 	width: 100%;
 }
 
+.opencode-terminal-container {
+	position: relative;
+	overflow: hidden;
+}
+
 .opencode-terminal {
 	background: var(--background-primary);
 }
