@@ -16,6 +16,10 @@ export type string_key =
 	| "settings.title"
 	| "settings.opencode_path"
 	| "settings.opencode_path_desc"
+	| "settings.python_path"
+	| "settings.python_path_desc"
+	| "settings.pty_helper_path"
+	| "settings.pty_helper_path_desc"
 	| "settings.cwd_mode"
 	| "settings.cwd_mode_desc"
 	| "settings.tui_args"
@@ -45,6 +49,10 @@ const strings: Record<string_key, string> = {
 	"settings.title": "opencode settings",
 	"settings.opencode_path": "opencode path",
 	"settings.opencode_path_desc": "path to the opencode executable",
+	"settings.python_path": "python path",
+	"settings.python_path_desc": "python executable for the pty helper",
+	"settings.pty_helper_path": "pty helper path",
+	"settings.pty_helper_path_desc": "relative path inside the plugin folder",
 	"settings.cwd_mode": "working directory",
 	"settings.cwd_mode_desc": "start in vault root or active file folder",
 	"settings.tui_args": "tui args",
