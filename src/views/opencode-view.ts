@@ -8,6 +8,7 @@ export const opencode_view_type = "opencode-tui";
 export class OpenCodeView extends ItemView {
 	private readonly plugin: OpenCodePlugin;
 	private terminal: OpenCodeTerminal | null = null;
+	private extra_args: string[] = [];
 
 	constructor(leaf: WorkspaceLeaf, plugin: OpenCodePlugin) {
 		super(leaf);
@@ -44,12 +45,16 @@ export class OpenCodeView extends ItemView {
 				container,
 				this.plugin.get_plugin_dir()
 			);
-			await this.terminal.open();
+			await this.terminal.open(this.extra_args);
 		} catch {
 			const message = "failed to start opencode tui.";
 			container.setText(message);
 			new Notice(message);
 		}
+	}
+
+	async setState(state: { extraArgs?: string[] }): Promise<void> {
+		this.extra_args = state?.extraArgs ?? [];
 	}
 
 	async onClose(): Promise<void> {
