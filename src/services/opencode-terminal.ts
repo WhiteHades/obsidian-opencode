@@ -67,14 +67,18 @@ export class OpenCodeTerminal {
 			stdio: ["pipe", "pipe", "pipe", "pipe"],
 			windowsHide: true,
 		});
+		this.proc = proc;
+
+		await new Promise<void>((resolve, reject) => {
+			proc.once("spawn", () => resolve());
+			proc.once("error", (error) => reject(error));
+		});
 
 		proc.stdout.on("data", (data) => term.write(data.toString("utf8")));
 		proc.stderr.on("data", (data) => term.write(data.toString("utf8")));
 		proc.on("exit", () => this.dispose());
 		term.onData((data) => proc.stdin.write(data));
 		term.onResize(() => this.schedule_resize());
-
-		this.proc = proc;
 		this.resize();
 		term.focus();
 	}
