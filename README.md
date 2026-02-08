@@ -5,6 +5,7 @@ embed opencode inside obsidian with a dockable tui panel and quick cli commands.
 ## requirements
 
 - opencode installed and available on your path
+- python 3 for the embedded tui helper
 - obsidian desktop (this plugin is desktop only)
 
 ## development
@@ -17,8 +18,11 @@ embed opencode inside obsidian with a dockable tui panel and quick cli commands.
 
 - open the panel with the command palette: `opencode: open panel`
 - run a prompt from selection: `opencode: run selection`
+- continue a session: `opencode: continue last session`
 
 ## settings
 
 - opencode path
+- python path and pty helper path
 - working directory mode (vault or active file folder)
+- tui args and run args
