@@ -1,8 +1,54 @@
-/*
+.opencode-view,
+.opencode-terminal-container,
+.opencode-terminal {
+	height: 100%;
+	width: 100%;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.opencode-terminal {
+	background: var(--background-primary);
+}
 
-If your plugin does not need CSS, delete this file.
+.xterm {
+	position: relative;
+	user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	font-family: var(--font-monospace);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--text-normal);
+}
 
-*/
+.xterm .xterm-viewport {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	overflow-y: auto;
+}
+
+.xterm .xterm-screen {
+	position: relative;
+}
+
+.xterm-rows {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+.xterm-rows > div {
+	white-space: pre;
+}
+
+.xterm .xterm-helper-textarea {
+	position: absolute;
+	top: 0;
+	left: -9999em;
+	width: 0;
+	height: 0;
+	opacity: 0;
+}
